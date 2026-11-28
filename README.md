@@ -114,6 +114,72 @@ python3 webpt_agent.py tools     # list Cotlet.dev tools
 python3 webpt_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in WebPT
+
+These are real jobs WebPT users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in WebPT account.
+
+### Notes and records
+
+#### Can AI check my WebPT notes before billing and list yesterday's visits with missing or unsigned notes by therapist?
+
+Yes. WebPT has a Missed Notes report in Analytics for forgotten documentation. With Cotlet, your agent opens it in your signed-in WebPT account and lists yesterday's visits with missing or unsigned notes, grouped by therapist. It only reads.
+
+Ask your agent: "List yesterday's WebPT visits with missing or unsigned notes, grouped by therapist, and draft a short reminder for each therapist. Send nothing."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet that returns patient, date, therapist and what is missing, and call it every morning from n8n, Make or Zapier to email the list.
+
+#### How do I get the signed notes of certain patients out of WebPT as PDFs for an audit or a records request?
+
+Yes. WebPT's Batch Print and Report Manager produce the files, and clinic owners in a WebPT group describe Batch Print taking only three documents at a time. With Cotlet, your agent repeats the print for each patient and date range and saves the PDFs in a folder you keep.
+
+Ask your agent: "Download the signed notes of these patients for March dates of service from WebPT as PDFs, one file per patient."
+
+### Authorizations and claims
+
+#### Which WebPT patients have 3 or fewer authorized visits left or a plan of care that expires soon?
+
+Yes. WebPT keeps authorizations and the plan of care on each patient case. With Cotlet, your agent opens your active cases, reads the visits left and the plan of care end date and lists patients at 3 visits or fewer or expiring in 14 days. It only reads.
+
+Ask your agent: "List my WebPT patients with 3 or fewer authorized visits left, or a plan of care that expires in the next 14 days, with the end date."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet that returns patient, visits left and plan of care date, and call it every Monday from n8n, Make or Zapier to post it in Slack.
+
+#### Can AI list the claims WebPT denied or rejected this week with the payer's reason and what to fix before I resubmit?
+
+Yes. WebPT lists claims in the Claims Feed Report under Billing. With Cotlet, your agent opens it in your signed-in account, lists claims denied or rejected this week with the payer's reason and suggests what to fix first. Resubmitting stays with you.
+
+Ask your agent: "List WebPT claims denied or rejected this week with the payer's reason, and say what to fix before resubmitting. Resubmit nothing."
+
+As an API endpoint: Yes. Save the claims read as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier to send the denied-claims list to your biller.
+
+### Schedule and rebooking
+
+#### Who cancelled or no-showed this week in WebPT and has no future appointment, and can AI draft a rebooking text for each?
+
+Partly. WebPT has a Cancels report and sends appointment reminders on its own. With Cotlet, your agent reads the report, checks the Scheduler for a future visit and drafts a rebooking text for each patient. Cotlet does not send texts itself. Nothing goes out until you say yes.
+
+Ask your agent: "Who cancelled or no-showed this week in WebPT and has no future appointment? Draft a rebooking text for each. Send nothing until I say OK."
+
+As an API endpoint: Yes. Save the cancels read as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier to get the list of patients who need a rebooking text.
+
+### Reports and referrals
+
+#### Can AI put last month's documented WebPT visits by therapist and by payer in a spreadsheet without waiting for an export?
+
+Yes. WebPT exports Analytics reports to CSV or Excel by hand, one report at a time. With Cotlet, your agent opens Documented Visits for last month, downloads it and fills your Google Sheet by therapist and payer. Nothing is added until you say yes.
+
+Ask your agent: "Put last month's WebPT documented visits by therapist and by payer in my Google Sheet, one row per therapist and payer."
+
+As an API endpoint: Yes. Save the visits read as an endpoint in Cotlet that returns visits by therapist and payer for a date range, and call it monthly from n8n, Make or Zapier to fill the sheet.
+
+#### How many new patients came from each referral source in WebPT this month, and which doctors sent the most?
+
+Yes. WebPT records a referral source on each patient case and has a Referral Report. With Cotlet, your agent reads it for the month and counts new patients per source and per referring doctor. It only reads.
+
+Ask your agent: "How many new WebPT patients came from each referral source this month, and which referring doctors sent the most? List them in order."
+
+As an API endpoint: Yes. Save the referral read as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier to send the counts to your inbox.
+
 ## Questions from WebPT users
 
 **Does WebPT have an API?**
