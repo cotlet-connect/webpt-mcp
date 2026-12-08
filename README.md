@@ -156,7 +156,7 @@ As an API endpoint: Yes. Save the claims read as an endpoint in Cotlet and call 
 
 #### Who cancelled or no-showed this week in WebPT and has no future appointment, and can AI draft a rebooking text for each?
 
-Partly. WebPT has a Cancels report and sends appointment reminders on its own. With Cotlet, your agent reads the report, checks the Scheduler for a future visit and drafts a rebooking text for each patient. Cotlet does not send texts itself. Nothing goes out until you say yes.
+Partly. WebPT has a Cancels report and sends appointment reminders on its own. With Cotlet, an automation reads the report every Friday in the cloud, checks the Scheduler for a future visit and drafts a rebooking text for each patient. Cotlet does not send texts itself. Nothing goes out until you say yes.
 
 Ask your agent: "Who cancelled or no-showed this week in WebPT and has no future appointment? Draft a rebooking text for each. Send nothing until I say OK."
 
